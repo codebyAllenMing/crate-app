@@ -12,6 +12,11 @@ dist
 dist-ssr
 *.local
 
+# Tauri icon CLI auto-generates mobile icons; we're desktop-only.
+# Regenerate via `pnpm tauri icon src-tauri/icons/crate1024x1024.png`.
+src-tauri/icons/android/
+src-tauri/icons/ios/
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
