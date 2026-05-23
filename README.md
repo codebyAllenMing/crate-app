@@ -48,6 +48,19 @@ pnpm tauri build   # production bundle — Mac: .dmg + .app
 - [ ] MVP 5 — encrypted archives (password)
 - [ ] MVP 6 — multi-format (7z, tar.gz, tar.xz, rar)
 
+## Regenerating icons
+
+The Tauri icon CLI does not apply the macOS squircle mask, so the source needs
+to be pre-rounded. To regenerate after editing `src-tauri/icons/crate1024x1024.png`:
+
+```bash
+python3 -m venv .venv && .venv/bin/pip install pillow   # one-time
+.venv/bin/python scripts/squircle.py \
+  src-tauri/icons/crate1024x1024.png \
+  src-tauri/icons/crate1024x1024-squircle.png
+pnpm tauri icon src-tauri/icons/crate1024x1024-squircle.png
+```
+
 ## License
 
 [MIT](LICENSE) — © 2026 Allen Ming.
