@@ -2,5 +2,5 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
 fn main() {
-    unzipper_tauri_lib::run()
+    crate_app_lib::run()
 }
