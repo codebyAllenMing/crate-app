@@ -1,5 +1,4 @@
 use std::fs::File;
-use std::io::{Read, Write};
 use std::path::{Path, PathBuf};
 
 use serde::Serialize;
@@ -82,11 +81,10 @@ pub fn compress_files(paths: Vec<String>, name: Option<String>) -> Result<Compre
                 writer
                     .start_file(name.as_ref(), options)
                     .map_err(|e| format!("開始寫檔失敗:{e}"))?;
-                let mut f = File::open(path).map_err(|e| format!("讀取 {} 失敗:{e}", path.display()))?;
-                let mut buf = Vec::new();
-                f.read_to_end(&mut buf)
+                let mut f = File::open(path)
                     .map_err(|e| format!("讀取 {} 失敗:{e}", path.display()))?;
-                writer.write_all(&buf).map_err(|e| format!("寫入失敗:{e}"))?;
+                std::io::copy(&mut f, &mut writer)
+                    .map_err(|e| format!("寫入 {} 失敗:{e}", path.display()))?;
                 file_count += 1;
             }
         }
